@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ONLINE STORE</title>
+    <style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    background:#f4f4f4;
+}
+
+header{
+    background:#333;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1{
+    flex:1;
+    text-align:center;
+    margin:0;
+    font-size:1.8rem;
+    text-transform:uppercase;
+    letter-spacing:0.25em;
+    color:#fff;
+    text-shadow:0 2px 6px rgba(0,0,0,0.4);
+}
+
+header h1.site-title{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hero{
+    text-align:center;
+    background:linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1512446818007-4b7f31d13d4d?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    padding:20px 15px;
+}
+
+.hero img{
+    width:100%;
+    max-width:1000px;
+    height:auto;
+    border-radius:10px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    background:#fff;
+}
+
+.hero button{
+    margin-top:12px;
+}
+
+.intro-text{
+    max-width:1000px;
+    margin:0 auto;
+    padding:15px;
+    color:#333;
+}
+
+.product-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:20px;
+    padding:0 15px 30px;
+}
+
+.product{
+    background:white;
+    width:220px;
+    margin:10px;
+    padding:15px;
+    border-radius:8px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.product img{
+    width:100%;
+    height:auto;
+    border-radius:8px;
+    margin-bottom:12px;
+}
+
+.detail-image{
+    width:100%;
+    height:auto;
+    border-radius:8px;
+    margin:12px 0;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+}
+
+.modal-content{
+    background:white;
+    width:320px;
+    max-width:90%;
+    margin:80px auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+.close{
+    float:right;
+    cursor:pointer;
+    font-size:24px;
+}
+
+.hidden{
+    display:none;
+}
+
+#cartSection{
+    background:white;
+    margin:20px;
+    padding:20px;
+    border-radius:10px;
+}
+    </style>
+</head>
+<body>
+<header>
+    <h1 class="site-title"><marquee behavior="scroll" direction="left">ONLINE STORE</marquee></h1>
+
+    <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="computers">computers</option>
+        <option value="Books">Books</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Sports">Sports</option>
+    </select>
+
+    <button onclick="viewCart()">
+        Cart (<span id="cartCount">0</span>)
+    </button>
+</header>
+
+<section class="hero">
+    <img id="featuredImage" src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1000&q=80" alt="Online store hero image">
+    <button id="toggleImageBtn" onclick="toggleFeaturedImage()">Hide Hero Image</button>
+</section>
+
+<div class="intro-text">
+    <p>Browse the products below. Each item includes an image and detail view.</p>
+</div>
+
+<div id="products" class="product-container"></div>
+
+<div id="productDetails" class="modal hidden">
+    <div class="modal-content">
+        <span class="close" onclick="closeDetails()">&times;</span>
+        <h2 id="detailName"></h2>
+        <img id="detailImage" class="detail-image" src="" alt="Product image">
+        <p id="detailPrice"></p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+</div>
+
+<div id="cartSection" class="hidden">
+    <h2>Your Cart</h2>
+    <ul id="cartItems"></ul>
+    <button onclick="checkout()">Proceed to Checkout</button>
+</div>
+
+<script>
+const products = [
+    {
+        id:1,
+        name:"Laptop",
+        price:50000,
+        category:"Electronics",
+        image:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=220&q=80"
+    },
+    {
+        id:2,
+        name:"Smartphone",
+        price:20000,
+        category:"Electronics",
+        image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=220&q=80"
+    },
+    {
+        id:3,
+        name:"Desktop Computer",
+        price:45000,
+        category:"Electronics",
+        image:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=220&q=80"
+    },
+    {
+        id:4,
+        name:"Jeans",
+        price:1200,
+        category:"Clothing",
+        image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=220&q=80"
+    },
+    {
+        id:5,
+        name:"Best Seller Book",
+        price:800,
+        category:"Books",
+        image:"https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=220&q=80"
+    },
+    {
+        id:6,
+        name:"Fashion Dress",
+        price:1500,
+        category:"Fashion",
+        image:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=220&q=80"
+    },
+    {
+        id:7,
+        name:"Sports Shoes",
+        price:2200,
+        category:"Sports",
+        image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=220&q=80"
+    }
+];
+
+let selectedProduct = null;
+let cart = [];
+
+function displayProducts(list){
+    const container = document.getElementById("products");
+    container.innerHTML = "";
+
+    list.forEach(product=>{
+        container.innerHTML += `
+        <div class="product">
+            <img src="${product.image}" alt="${product.name}">
+            <h3>${product.name}</h3>
+            <p>₹${product.price}</p>
+            <button onclick="showDetails(${product.id})">
+                View Details
+            </button>
+        </div>`;
+    });
+}
+
+function showDetails(id){
+    selectedProduct = products.find(p=>p.id===id);
+
+    document.getElementById("detailName").innerText = selectedProduct.name;
+    document.getElementById("detailPrice").innerText = "Price: ₹" + selectedProduct.price;
+
+    const detailImage = document.getElementById("detailImage");
+    detailImage.src = selectedProduct.image;
+    detailImage.alt = selectedProduct.name;
+
+    document.getElementById("productDetails").classList.remove("hidden");
+}
+
+function closeDetails(){
+    document.getElementById("productDetails").classList.add("hidden");
+}
+
+function addToCart(){
+    cart.push(selectedProduct);
+    document.getElementById("cartCount").innerText = cart.length;
+    alert("Added to Cart");
+    closeDetails();
+}
+
+function viewCart(){
+    const cartItems = document.getElementById("cartItems");
+    cartItems.innerHTML = "";
+
+    cart.forEach(item=>{
+        cartItems.innerHTML += `<li>${item.name} - ₹${item.price}</li>`;
+    });
+
+    document.getElementById("cartSection").classList.remove("hidden");
+}
+
+function checkout(){
+    alert("Order Placed Successfully!");
+    cart = [];
+    document.getElementById("cartItems").innerHTML = "";
+    document.getElementById("cartCount").innerText = 0;
+}
+
+function toggleFeaturedImage(){
+    const image = document.getElementById("featuredImage");
+    const button = document.getElementById("toggleImageBtn");
+
+    if(image.classList.contains("hidden")){
+        image.classList.remove("hidden");
+        button.innerText = "Hide Hero Image";
+    } else {
+        image.classList.add("hidden");
+        button.innerText = "Show Hero Image";
+    }
+}
+
+document.getElementById("categoryFilter").addEventListener("change", function(){
+    let category = this.value;
+
+    if(category === "all"){
+        displayProducts(products);
+    }
+    else{
+        let filtered = products.filter(product => product.category === category);
+        displayProducts(filtered);
+    }
+});
+
+displayProducts(products);
+</script>
+
+</body>
+</html>

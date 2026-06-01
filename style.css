@@ -1,0 +1,136 @@
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    background:#f4f4f4;
+}
+
+header{
+    background:#333;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1{
+    flex:1;
+    text-align:center;
+    margin:0;
+    font-size:1.8rem;
+    text-transform:uppercase;
+    letter-spacing:0.25em;
+    color:#fff;
+    text-shadow:0 2px 6px rgba(0,0,0,0.4);
+}
+
+header h1.site-title{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hero{
+    text-align:center;
+    background:linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1512446818007-4b7f31d13d4d?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    padding:20px 15px;
+}
+
+.hero img{
+    width:100%;
+    max-width:1000px;
+    height:auto;
+    border-radius:10px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    background:#fff;
+}
+
+.hero button{
+    margin-top:12px;
+}
+
+.intro-text{
+    max-width:1000px;
+    margin:0 auto;
+    padding:15px;
+    color:#333;
+}
+
+.product-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:20px;
+    padding:0 15px 30px;
+}
+
+.product{
+    background:white;
+    width:220px;
+    margin:10px;
+    padding:15px;
+    border-radius:8px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.product img{
+    width:100%;
+    height:auto;
+    border-radius:8px;
+    margin-bottom:12px;
+}
+
+.detail-image{
+    width:100%;
+    height:auto;
+    border-radius:8px;
+    margin:12px 0;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+}
+
+.modal-content{
+    background:white;
+    width:320px;
+    max-width:90%;
+    margin:80px auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+.close{
+    float:right;
+    cursor:pointer;
+    font-size:24px;
+}
+
+.hidden{
+    display:none;
+}
+
+#cartSection{
+    background:white;
+    margin:20px;
+    padding:20px;
+    border-radius:10px;
+}
